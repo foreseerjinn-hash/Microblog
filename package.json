@@ -1,6 +1,32 @@
 {
+  "name": "test-site",
+  "version": "1.0.0",
+  "description": "Welcome to my first website! I have been learning software development, with a focus on front-end, since June 2025, and building this site as a means to:\r 1. Test my skills and apply what I've learned\r 2. As the nascent stages of a much larger project\r 3. Fulfill my own creative expression - it's been a blast designing this!",
+  "homepage": "https://github.com/foreseerjinn-hash/test#readme",
+  "bugs": {
+    "url": "https://github.com/foreseerjinn-hash/test/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/foreseerjinn-hash/test.git"
+  },
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
   "dependencies": {
-    "bootstrap": "^5.3.8",
-    "sass": "^1.95.0"
+    "bootstrap": "^5.3.9",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "jsdom": "^31.0.1",
+    "method-override": "^3.0.0",
+    "mongod": "^2.0.0",
+    "mongodb": "^7.9.1",
+    "mongoose": "^9.13.1",
+    "mongosh": "^2.14.3",
+    "nodemon": "^3.1.14",
+    "sass": "^1.95.0",
+    "uuid": "^14.0.3"
   }
 }
