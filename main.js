@@ -97,9 +97,9 @@ app
 
 
 const newPost = new mongoose.Schema({
-                                   Username: String,
-                                Post: String,
-                                Date: Number
+                                   name: String,
+                                email: String,
+                                message: String
                                   });
 
 const BlogPost = mongoose.model('BlogPost', newPost);
@@ -117,11 +117,22 @@ Post
        .log(err));
 
 app
-.post('/personal', (req, res) => {let postData = new BlogPost(req.body);
+.post('/personal', (req, res) => {let postData = new BlogPost(req.body); console.log(postData);
      postData.save()
-     .then(item => {res.send("info saved to DB"); res.redirect('/personal')})
-     .catch(err => {res.status(400).send("not saved to DB")})
+     .then(item => {res.send("info saved to DB"); res.redirect('/personal');})
+     .catch(err => {console.log("not saved to DB")
+                    console.log(err);
+     })
 })
+
+app
+.get("/personal/:id", async (req, res) => {
+  let collection = await db.collection("posts");
+  let query = {_id: ObjectId(req.params.id)};
+  let result = await collection.findOne(query);
+  if (!result) res.send("Not found").status(404);
+  else res.send(result).status(200);
+});
 
 //       const usrInputSchema = new mongoose
 //                                  .Schema({
