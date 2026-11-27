@@ -39,8 +39,6 @@
               position-relative
               mt-xxl-5">
 
-
-
 <form id="form1" method="POST" action="/personal">
     <div class="form-control">
         <label for="name">Full Name</label>
@@ -78,7 +76,8 @@
                mb-2
                h-10
                position-relative">
-    One of three columns
+    <h1>Comment id: <%= comment.id %></h1>
+    <h2><%= comment.comment %> - <%=comment.username %></h2>
    </div>
    <div class="col2
                bg-dark
@@ -125,9 +124,6 @@
  
  <script>
     AOS.init();
- </script>
-
- <script src="/index.js">
  </script>
  
 </body>

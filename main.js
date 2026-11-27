@@ -4,9 +4,9 @@ const { v4: uuid } = require('uuid');
 const express = require('express');
 const app = express();
 const jsdom = require("jsdom");
-const { JSDOM } = jsdom;
 const mongoose = require('mongoose');
-const blogPost = require("./public/index");
+const bodyParser = require('body-parser')
+const rePost = {};
 
 mongoose
 .connect('mongodb://127.0.0.1:27017/test-site')
@@ -26,6 +26,7 @@ mongoose
 app
 .use(express
      .urlencoded({ extended: true }))
+
 app
 .use(express
      .json())
@@ -94,23 +95,56 @@ app
       .render('personal');
      })
 
+
+const newPost = new mongoose.Schema({
+                                   Username: String,
+                                Post: String,
+                                Date: Number
+                                  });
+
+const BlogPost = mongoose.model('BlogPost', newPost);
+
+const Post = new BlogPost();
+
+Post
+.save()
+.then(res => 
+      console
+      .log("Saved!", 
+           res))
+.catch(err => 
+       console
+       .log(err));
+
 app
-.post("/personal", 
-      (req, 
-       res) =>
-      {
-       const savePost = new blogPost(req
-                                     .body);
-       savePost
-       .save((error,
-              savedPost) =>
-             {
-              if (error)
-              {throw error}
-              res
-              .join(savedPost)
-             })
-      })
+.post('/personal', (req, res) => {let postData = new BlogPost(req.body);
+     postData.save()
+     .then(item => {res.send("info saved to DB"); res.redirect('/personal')})
+     .catch(err => {res.status(400).send("not saved to DB")})
+})
+
+//       const usrInputSchema = new mongoose
+//                                  .Schema({
+//                                           Username: String,
+//                                           Post: String,
+//                                           Date: Number
+//                                          });
+      
+//       let BlogPost = mongoose
+//                        .model('BlogPost', 
+//                               usrInputSchema);
+
+// app
+// .post("/personal",
+//       (req, 
+//        res) =>
+//       {
+//        BlogPost = new usrInputSchema(req
+//                                      .body);
+//         let output;
+//         (async () => { output = await BlogPost.save();})
+        
+//       })
       
 app
 .listen(3000, 
