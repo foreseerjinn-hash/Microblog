@@ -5,6 +5,23 @@ const express = require('express');
 const app = express();
 const jsdom = require("jsdom");
 const { JSDOM } = jsdom;
+const mongoose = require('mongoose');
+const blogPost = require("./public/index");
+
+mongoose
+.connect('mongodb://127.0.0.1:27017/test-site')
+.then(() =>
+      {
+       console
+       .log("Connection open")
+      })
+.catch(err =>
+       {
+        console
+        .log("ERROR");
+        console
+        .log(err)
+       });
 
 app
 .use(express
@@ -68,6 +85,41 @@ app
       .render('nardesTEST');
      })
 
+app
+.get('/personal', 
+     (req, 
+      res) => 
+     {
+      res
+      .render('personal');
+     })
+
+app
+.post("/personal", 
+      (req, 
+       res) =>
+      {
+       const savePost = new blogPost(req
+                                     .body);
+       savePost
+       .save((error,
+              savedPost) =>
+             {
+              if (error)
+              {throw error}
+              res
+              .join(savedPost)
+             })
+      })
+      
+app
+.listen(3000, 
+        () =>
+        {
+         console
+         .log("listening");
+        })
+        
 //app
 //.post('/personal',
    //  (req, 
@@ -87,15 +139,6 @@ app
    //   res
   //    .redirect('/personal');
   //   })
-
-app
-.get('/personal', 
-     (req, 
-      res) => 
-     {
-      res
-      .render('personal');
-     })
 
 // app
 // .get('/personal/:id/edit', 
@@ -130,11 +173,3 @@ app
 //         res
 //         .redirect('/personal');
 //        })
-
-app
-.listen(3000, 
-        () =>
-        {
-         console
-         .log("listening");
-        })
